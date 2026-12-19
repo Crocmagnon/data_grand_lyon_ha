@@ -12,16 +12,15 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [x] Re-relecture indépendante : fusionnable ; test `type_raw` ajouté (2026-12-19)
 - [x] Journal retiré de la bibliothèque, relu : fusionnable (2026-12-19)
 - [x] Commit, PR sur GitHub (2026-12-19)
-- [ ] Merge de la PR (par Gabriel)
-- [ ] Release 0.9.2 (tag `v*` → PyPI) : **seulement sur le go de Gabriel**
+- [x] PR #3 mergée par Gabriel (2026-12-19, 412185b)
+- [x] Release 0.9.2 sur le go de Gabriel : tag `v0.9.2` signé, publiée sur PyPI (2026-12-19)
 - [ ] PR Home Assistant Core : montée de version, calendrier sur `type_raw`, fixtures avec les
   champs `_raw`, filet `ValueError` → `UpdateFailed`
 
-**Next step** : Gabriel relit et merge la PR, puis donne (ou non) le go de la release 0.9.2 ;
-ensuite PR Home Assistant Core.
+**Next step** : PR Home Assistant Core (voir ci-dessous), dans
+`~/Projects/github.com/home-assistant/core`.
 
 **Decisions**
-- Pas de release sans le go explicite de Gabriel (donné le 2026-12-19, ne survit pas à un `/clear`).
 - Pas de journal dans la bibliothèque (Gabriel, 2026-12-19) : HA signale les valeurs inconnues
   (`type == UNKNOWN`, `type_raw`), une fois par valeur, dans la PR Core.
 - Champs `type_raw` / `type_severite_raw` obligatoires (Gabriel, 2026-12-19) : seules les
