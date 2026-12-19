@@ -14,6 +14,7 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [x] Commit, PR sur GitHub (2026-12-19)
 - [x] PR #3 mergée par Gabriel (2026-12-19, 412185b)
 - [x] Release 0.9.2 sur le go de Gabriel : tag `v0.9.2` signé, publiée sur PyPI (2026-12-19)
+- [x] Release GitHub v0.9.2 : https://github.com/Crocmagnon/data_grand_lyon_ha/releases/tag/v0.9.2 (2026-12-19)
 - [x] Branche Core `bump-data-grand-lyon-ha-0.9.2` (sur upstream/dev 642d3799b43) : manifest,
   `requirements_all.txt`, fixtures `TclAlert`, snapshot diagnostics ; commit c7c388231af, local,
   104 tests verts, hooks prek passés (venv Core recréée par `script/setup`) (2026-12-19)
@@ -45,7 +46,6 @@ relancer avec le même brief (calendrier `type_raw`, avertissement une fois par 
 **Pour l'utilisateur, non lu** :
 - Brouillon de la PR 1 présenté le 2026-12-19, en attente de son feu vert (push + ouverture).
   Cases « I understand the code » et « generated code reviewed » laissées à cocher par lui.
-- Pas de release GitHub v0.9.2 (seulement le tag) : la PR 1 lie la PR #3 de la bibliothèque.
 - Venv du clone Core recréée par `script/setup` (elle était en Python 3.14.5).
 
 ## Later
