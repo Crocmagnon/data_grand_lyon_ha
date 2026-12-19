@@ -2,7 +2,6 @@
 
 import csv
 import io
-import logging
 from datetime import datetime
 from enum import StrEnum
 
@@ -23,25 +22,14 @@ from .models import (
     VelovStationStatus,
 )
 
-_LOGGER = logging.getLogger(__name__)
-
 _PASSAGE_DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S"
-
-_warned_unknown_values: set[tuple[str, str]] = set()
 
 
 def _parse_enum_or_unknown[E: StrEnum](enum_cls: type[E], value: str) -> E:
-    """Return the enum member for ``value``, or the enum's ``UNKNOWN`` member.
-
-    Logs a warning the first time each unknown value is seen.
-    """
+    """Return the enum member for ``value``, or the enum's ``UNKNOWN`` member."""
     try:
         return enum_cls(value)
     except ValueError:
-        key = (enum_cls.__name__, value)
-        if key not in _warned_unknown_values:
-            _warned_unknown_values.add(key)
-            _LOGGER.warning("Unknown %s value %r", enum_cls.__name__, value)
         return enum_cls("unknown")
 
 

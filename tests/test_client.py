@@ -4,7 +4,6 @@ from unittest.mock import AsyncMock, MagicMock
 import aiohttp
 import pytest
 
-import data_grand_lyon_ha.client as client_module
 from data_grand_lyon_ha import (
     DataGrandLyonClient,
     TclAlert,
@@ -479,8 +478,7 @@ async def test_get_tcl_alerts_major_unexpected_disruption():
 
 
 @pytest.mark.asyncio
-async def test_get_tcl_alerts_unknown_enum_values(caplog, monkeypatch):
-    monkeypatch.setattr(client_module, "_warned_unknown_values", set())
+async def test_get_tcl_alerts_unknown_enum_values():
     client = _make_client_with_response(
         {
             "values": [
@@ -497,12 +495,6 @@ async def test_get_tcl_alerts_unknown_enum_values(caplog, monkeypatch):
     assert alerts[0].type_severite == TclAlertSeverityType.UNKNOWN
     assert alerts[0].type_severite_raw == "NO_SERVICE"
     assert alerts[1].type == TclAlertType.INFORMATION
-    assert "Type inédit" in caplog.text
-    assert "NO_SERVICE" in caplog.text
-
-    caplog.clear()
-    await client.get_tcl_alerts()
-    assert caplog.text == ""
 
 
 @pytest.mark.asyncio
