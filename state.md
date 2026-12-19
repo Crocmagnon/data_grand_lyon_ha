@@ -16,7 +16,7 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [ ] PR Home Assistant Core : montée de version, calendrier sur `type_raw`, fixtures avec les
   champs `_raw`, filet `ValueError` → `UpdateFailed`
 
-**Next step** : Gabriel relit et merge la PR, puis donne (ou non) le go de la release 0.9.2 ;
+**Next step** : selon la réponse sur le journal, l'adapter sur la PR #3 ; puis Gabriel relit et merge la PR, puis donne (ou non) le go de la release 0.9.2 ;
 ensuite PR Home Assistant Core.
 
 **Decisions**
@@ -33,7 +33,10 @@ snapshot `test_diagnostics.ambr` (`asdict(alert)`) à régénérer ; `calendar.p
 filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes (même PR ou à
 part : à décider avec Gabriel).
 
-**Pour l'utilisateur, non lu** : rien.
+**Pour l'utilisateur, non lu**
+- Question : retirer le journal (et son `set` global) de la bibliothèque, et laisser HA journaliser
+  une fois chaque `type_raw` inconnu (le consommateur a `type == UNKNOWN` + `type_raw`) ?
+  Recommandation : oui, en commit séparé sur la PR #3. CI de la PR #3 : verte.
 
 ## Later
 - Analyse alerte par alerte (date `debut`/`fin` vide → alerte sautée avec avertissement).
