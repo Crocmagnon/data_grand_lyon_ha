@@ -27,12 +27,14 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
   prek vert, tests d'abord vus échouer (2026-12-19)
 - [x] Relecture indépendante de b0d5543555e : fusionnable ; correctif ensembles séparés 55a80f84bce,
   entity_id en dur laissé (toléré par AGENTS.md) (2026-12-19)
-- [ ] Re-relecture de 55a80f84bce (même relecteur)
+- [x] Re-relecture de 55a80f84bce : fusionnable (2026-12-19)
 - [x] Description PR 2 rédigée : `~/.cache/claude-tmp/claude-1000/s/960421898695/scratchpad/pr2-body.md` (2026-12-19)
 - [ ] PR Core 2 ouverte, après fusion de la PR 1 (ou en brouillon « Depends on ») : calendrier sur `type_raw`, journalisation une fois par
   `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
 
-**Next step** : résultat de la relecture de la PR 2 ; Gabriel relit la PR 1 (#199072).
+**Next step** : à la fusion de #199072, mettre la branche PR 2 à jour sur upstream/dev, retirer de
+`pr2-body.md` la phrase « This PR contains its commit… », la montrer à Gabriel et ouvrir sur son
+feu vert (en brouillon s'il relit d'abord).
 
 **Decisions**
 - Release GitHub v0.9.2 créée par Gabriel (2026-12-19) ; la description de la PR 1 la lie.
@@ -43,9 +45,7 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - Découpage Core (Gabriel, 2026-12-19) : PR 1 = montée de version seule (règle Core) ; PR 2 =
   type_raw + journalisation + filet.
 
-**En cours** : re-relecture de 55a80f84bce par le relecteur de la PR 2 (worktree
-`~/Projects/github.com/home-assistant/core-dgl-unknown-alert-type`). Si perdu : relancer une
-relecture sur `b0d5543555e..55a80f84bce` avec le skill `relecture`.
+**En cours** : rien.
 
 **Pour l'utilisateur, non lu** :
 - Venv du clone Core recréée par `script/setup` (elle était en Python 3.14.5).
