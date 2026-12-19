@@ -32,6 +32,9 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [ ] PR Core 2 ouverte, après fusion de la PR 1 (ou en brouillon « Depends on ») : calendrier sur `type_raw`, journalisation une fois par
   `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
 
+Conversation précédente : `claude --resume 083be2f6-1f0b-46c9-bc0b-b1f2fc76e608` (lancée depuis
+`~/Projects/github.com/home-assistant/core`).
+
 **Next step** : à la fusion de #199072, mettre la branche PR 2 à jour sur upstream/dev, retirer de
 `pr2-body.md` la phrase « This PR contains its commit… », la montrer à Gabriel et ouvrir sur son
 feu vert (en brouillon s'il relit d'abord).
