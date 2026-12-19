@@ -30,6 +30,9 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [x] Re-relecture de 55a80f84bce : fusionnable (2026-12-19)
 - [x] Description PR 2 rédigée : `~/.cache/claude-tmp/claude-1000/s/960421898695/scratchpad/pr2-body.md` (2026-12-19)
 - [x] PR Core 2 ouverte en brouillon avant la fusion de la PR 1 : https://github.com/home-assistant/core/pull/199073 (2026-12-19)
+- [x] #199072 passée en 0.9.3 : commit b18359680eb (pas de réécriture), titre et description mis à
+  jour ; mergé dans #199073 (746dc9f60b1), description de #199073 ajustée ; 104 et 109 tests verts (2026-12-19)
+- [ ] Relecture indépendante de b18359680eb et du merge 746dc9f60b1
 - [ ] PR 2 en « ready » après fusion de #199072 : calendrier sur `type_raw`, journalisation une fois par
   `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
 
@@ -58,7 +61,9 @@ vérifiées sur PyPI (environment `pypi`, workflow `ci.yml`) ; release
 https://github.com/Crocmagnon/data_grand_lyon_ha/releases/tag/v0.9.3.
 Pas de liens de changelog dans #199073 (Gabriel : c'est le suivi, pas une montée de version).
 
-**En cours** : rien.
+**En cours** : relecteur Opus sur b18359680eb (#199072) et le merge 746dc9f60b1 (#199073). À sa
+fin : corriger dans le périmètre (commit séparé), rendre compte à Gabriel. Si perdu : relancer avec
+le skill `relecture`.
 
 Environment GitHub `pypi` protégé par une règle tag `v*` (fait par Gabriel, 2026-12-19).
 
