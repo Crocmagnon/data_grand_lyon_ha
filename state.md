@@ -21,15 +21,15 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [x] Relecture indépendante de c7c388231af : fusionnable (2026-12-19)
 - [x] Description PR 1 rédigée : `~/.cache/claude-tmp/claude-1000/s/960421898695/scratchpad/pr1-body.md`
   (scratchpad : la régénérer depuis le gabarit si perdue) (2026-12-19)
-- [ ] PR Core 1 (montée de version) : push sur le fork + `gh pr create`, sur le feu vert de Gabriel
+- [x] PR Core 1 ouverte en brouillon : https://github.com/home-assistant/core/pull/199072 (2026-12-19)
+- [ ] Gabriel relit la PR 1, coche ses deux cases et la passe en « ready »
 - [x] PR Core 2 implémentée : commit b0d5543555e (worktree `core-dgl-unknown-alert-type`), 109 tests,
   prek vert, tests d'abord vus échouer (2026-12-19)
 - [ ] Relecture indépendante de b0d5543555e
 - [ ] PR Core 2 ouverte, après fusion de la PR 1 (ou en brouillon « Depends on ») : calendrier sur `type_raw`, journalisation une fois par
   `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
 
-**Next step** : feu vert de Gabriel sur le brouillon de la PR 1 (push fork + `gh pr create`) ;
-résultat de l'implémenteur de la PR 2.
+**Next step** : résultat de la relecture de la PR 2 ; Gabriel relit la PR 1 (#199072).
 
 **Decisions**
 - Release GitHub v0.9.2 créée par Gabriel (2026-12-19) ; la description de la PR 1 la lie.
@@ -47,8 +47,8 @@ périmètre (commit séparé), puis rédiger la description de la PR 2. Si perdu
 valeur brute.
 
 **Pour l'utilisateur, non lu** :
-- Brouillon de la PR 1 présenté le 2026-12-19, en attente de son feu vert (push + ouverture).
-  Cases « I understand the code » et « generated code reviewed » laissées à cocher par lui.
+- PR 1 en brouillon (#199072) : à relire ; cases « I understand the code » et « generated code
+  reviewed » à cocher par lui.
 - Venv du clone Core recréée par `script/setup` (elle était en Python 3.14.5).
 
 ## Later
