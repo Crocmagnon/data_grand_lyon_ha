@@ -49,7 +49,22 @@ its commit… » (`gh pr edit`), et la proposer à Gabriel pour passage en « re
 - Découpage Core (Gabriel, 2026-12-19) : PR 1 = montée de version seule (règle Core) ; PR 2 =
   type_raw + journalisation + filet.
 
+## Sous-sujet : attestations PEP 740 (bot « Check requirements » de Core)
+
+Branche `ci/pypi-attestations` (non commitée) : job `publish` séparé, environment `pypi`
+(déclaré sur PyPI par Gabriel), `pypa/gh-action-pypi-publish` v1.14.3 épinglé par SHA,
+`id-token: write` limité à ce job ; CLAUDE.md mis à jour ; prek vert.
+- [x] Relecture indépendante : fusionnable (2026-12-19)
+- [x] Commit, PR (2026-12-19)
+- [ ] Fusion par Gabriel ; vérifier les attestations à la prochaine release
+Pas de 0.9.3 pour ça (Gabriel, 2026-12-19) : effet à la prochaine release.
+Pas de liens de changelog dans #199073 (Gabriel : c'est le suivi, pas une montée de version).
+
 **En cours** : rien.
+
+**Pour l'utilisateur, non lu (attestations)** : question ouverte du relecteur : protéger l'environment
+GitHub `pypi` par une règle de déploiement « tags `v*` » (défense en profondeur ; le `if` du job
+empêche déjà de publier hors tag). Recommandation : oui, réglage GitHub à faire par Gabriel.
 
 **Pour l'utilisateur, non lu** :
 - Venv du clone Core recréée par `script/setup` (elle était en Python 3.14.5).
