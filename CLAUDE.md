@@ -33,7 +33,7 @@ TCL_USERNAME=xxx TCL_PASSWORD=yyy uv run python contrib/playground.py
 - **Package manager**: uv
 - **CI/CD**: GitHub Actions (`.github/workflows/ci.yml`), publishing to PyPI with trusted publishing
   - Tests run on every push to main and on PRs
-  - Publishing to PyPI happens on `v*` tag push
+  - Publishing to PyPI happens on `v*` tag push, in a separate `publish` job (GitHub environment `pypi`) using `pypa/gh-action-pypi-publish`, which also uploads PEP 740 attestations
 
 ### Key Modules
 
