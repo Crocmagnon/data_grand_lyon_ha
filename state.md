@@ -34,15 +34,18 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
   jour ; mergé dans #199073 (746dc9f60b1), description de #199073 ajustée ; 104 et 109 tests verts (2026-12-19)
 - [x] Relecture indépendante de b18359680eb et du merge 746dc9f60b1 : fusionnable, merge propre,
   wheels 0.9.2 et 0.9.3 identiques hors version (2026-12-19)
-- [ ] PR 2 en « ready » après fusion de #199072 : calendrier sur `type_raw`, journalisation une fois par
-  `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
+- [x] #199072 fusionnée (2026-12-19, a08a6c81d1f)
+- [x] #199073 reconstruite sur upstream/dev sur le feu vert de Gabriel (« on la refait de zéro si
+  besoin ») : cherry-pick des deux commits → bed275188b2, 03076c35789, push --force-with-lease ;
+  ancienne tête sauvée dans la branche locale `backup/dgl-unknown-alert-type-746dc9f` ; description
+  réécrite (phrase d'empilement et case « wait for #199072 » retirées) ; 109 tests, prek vert (2026-12-19)
+- [ ] Relecture indépendante de 03076c35789 et de la description
+- [ ] Gabriel passe #199073 en « ready »
 
 Conversation précédente : `claude --resume 083be2f6-1f0b-46c9-bc0b-b1f2fc76e608` (lancée depuis
 `~/Projects/github.com/home-assistant/core`).
 
-**Next step** : à la fusion de #199072, mettre la branche de #199073 à jour par un merge de
-`upstream/dev` (pas de rebase : PR ouverte), retirer de sa description la phrase « This PR contains
-its commit… » (`gh pr edit`), et la proposer à Gabriel pour passage en « ready ».
+**Next step** : résultat de la relecture de #199073, puis proposer à Gabriel le passage en « ready ».
 
 **Decisions**
 - Release GitHub v0.9.2 créée par Gabriel (2026-12-19) ; la description de la PR 1 la lie.
@@ -62,7 +65,9 @@ vérifiées sur PyPI (environment `pypi`, workflow `ci.yml`) ; release
 https://github.com/Crocmagnon/data_grand_lyon_ha/releases/tag/v0.9.3.
 Pas de liens de changelog dans #199073 (Gabriel : c'est le suivi, pas une montée de version).
 
-**En cours** : rien.
+**En cours** : relecteur Opus sur #199073 (03076c35789 + description). À sa fin : corriger dans le
+périmètre (commit séparé, plus de réécriture), rendre compte. Si perdu : relancer avec le skill
+`relecture`.
 
 Environment GitHub `pypi` protégé par une règle tag `v*` (fait par Gabriel, 2026-12-19).
 
