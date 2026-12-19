@@ -22,7 +22,7 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [x] Description PR 1 rédigée : `~/.cache/claude-tmp/claude-1000/s/960421898695/scratchpad/pr1-body.md`
   (scratchpad : la régénérer depuis le gabarit si perdue) (2026-12-19)
 - [x] PR Core 1 ouverte en brouillon : https://github.com/home-assistant/core/pull/199072 (2026-12-19)
-- [ ] Gabriel relit la PR 1, coche ses deux cases et la passe en « ready »
+- [x] PR 1 relue par Gabriel, passée en « ready » (2026-12-19)
 - [x] PR Core 2 implémentée : commit b0d5543555e (worktree `core-dgl-unknown-alert-type`), 109 tests,
   prek vert, tests d'abord vus échouer (2026-12-19)
 - [x] Relecture indépendante de b0d5543555e : fusionnable ; correctif ensembles séparés 55a80f84bce,
@@ -48,8 +48,6 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 relecture sur `b0d5543555e..55a80f84bce` avec le skill `relecture`.
 
 **Pour l'utilisateur, non lu** :
-- PR 1 en brouillon (#199072) : à relire ; cases « I understand the code » et « generated code
-  reviewed » à cocher par lui.
 - Venv du clone Core recréée par `script/setup` (elle était en Python 3.14.5).
 
 ## Later
