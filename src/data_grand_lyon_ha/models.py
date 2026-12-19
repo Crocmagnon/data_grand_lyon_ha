@@ -49,8 +49,10 @@ class TclAlertType(StrEnum):
     """Type of a TCL traffic alert."""
 
     DISRUPTION = "Perturbation"
+    MAJOR_UNEXPECTED_DISRUPTION = "Perturbation majeure inopinée"
     INFORMATION = "Information"
     LINE_INFORMATION = "Information ligne"
+    UNKNOWN = "unknown"
 
 
 class TclAlertSeverityType(StrEnum):
@@ -58,6 +60,7 @@ class TclAlertSeverityType(StrEnum):
 
     SIGNIFICANT_DELAYS = "SIGNIFICANT_DELAYS"
     OTHER_EFFECT = "OTHER_EFFECT"
+    UNKNOWN = "unknown"
 
 
 @dataclass(frozen=True)
@@ -66,9 +69,14 @@ class TclAlert:
 
     Note: ``niveau_severite`` is *lower for more disruptive* alerts
     (20 = disruption, 30 = information, 40 = line information).
+
+    ``type`` and ``type_severite`` are ``UNKNOWN`` when the API sends a value
+    the enum does not know yet; ``type_raw`` and ``type_severite_raw`` always
+    hold the value as sent by the API.
     """
 
     type: TclAlertType
+    type_raw: str
     cause: str
     debut: datetime
     fin: datetime
@@ -80,6 +88,7 @@ class TclAlert:
     last_update_fme: datetime
     n: int
     type_severite: TclAlertSeverityType
+    type_severite_raw: str
     niveau_severite: int
     type_objet: str
     liste_objet: str

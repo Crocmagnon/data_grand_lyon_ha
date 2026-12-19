@@ -77,7 +77,7 @@ async def main():
         all_alerts = await client.get_tcl_alerts()
         alerts = filter_tcl_alerts_by_line(all_alerts, "27")
         for a in sort_tcl_alerts_by_relevance(alerts, datetime.now()):
-            print(f"[{a.type}] {a.titre} ({a.debut:%d/%m %H:%M} → {a.fin:%d/%m %H:%M})")
+            print(f"[{a.type_raw}] {a.titre} ({a.debut:%d/%m %H:%M} → {a.fin:%d/%m %H:%M})")
 
         # TCL line pictograms: list lines, then extract one line's SVG as bytes
         # (e.g. for a Home Assistant image entity).
