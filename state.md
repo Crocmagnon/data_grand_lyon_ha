@@ -44,13 +44,14 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [x] Re-relecture de 279f4a5e327 : fusionnable après le nit du bot Core Reviewer (2026-12-19)
 - [x] Nit du bot (fil 4987681402) : test sur `ligne_cli` au lieu de `ligne_com`, prouvé par mutation ;
   commit 84e8180bc9d poussé (2026-12-19)
-- [ ] Re-relecture de 84e8180bc9d ; fil du bot à résoudre par Gabriel
+- [x] Re-relecture de 84e8180bc9d : fusionnable ; CI verte (24 pass, 0 fail) (2026-12-19)
+- [ ] Fil du bot à résoudre par Gabriel ; fusion par un mainteneur Core
 - [x] #199073 passée en « ready » (constaté le 2026-12-19)
 
 Conversation précédente : `claude --resume 083be2f6-1f0b-46c9-bc0b-b1f2fc76e608` (lancée depuis
 `~/Projects/github.com/home-assistant/core`).
 
-**Next step** : résultat de la relecture de #199073, puis proposer à Gabriel le passage en « ready ».
+**Next step** : attendre la relecture humaine de #199073 ; traiter ses retours par commits séparés.
 
 **Decisions**
 - Release GitHub v0.9.2 créée par Gabriel (2026-12-19) ; la description de la PR 1 la lie.
@@ -70,8 +71,7 @@ vérifiées sur PyPI (environment `pypi`, workflow `ci.yml`) ; release
 https://github.com/Crocmagnon/data_grand_lyon_ha/releases/tag/v0.9.3.
 Pas de liens de changelog dans #199073 (Gabriel : c'est le suivi, pas une montée de version).
 
-**En cours** : relecteur Opus sur 84e8180bc9d + CI. À sa fin : rendre compte à Gabriel. Si perdu :
-relancer avec le skill `relecture`.
+**En cours** : rien.
 
 Environment GitHub `pypi` protégé par une règle tag `v*` (fait par Gabriel, 2026-12-19).
 
