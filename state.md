@@ -49,26 +49,13 @@ its commit… » (`gh pr edit`), et la proposer à Gabriel pour passage en « re
 - Découpage Core (Gabriel, 2026-12-19) : PR 1 = montée de version seule (règle Core) ; PR 2 =
   type_raw + journalisation + filet.
 
-## Sous-sujet : attestations PEP 740 (bot « Check requirements » de Core)
+## Sous-sujet terminé : attestations PEP 740 (bot « Check requirements » de Core)
 
-Branche `ci/pypi-attestations` (non commitée) : job `publish` séparé, environment `pypi`
-(déclaré sur PyPI par Gabriel), `pypa/gh-action-pypi-publish` v1.14.3 épinglé par SHA,
-`id-token: write` limité à ce job ; CLAUDE.md mis à jour ; prek vert.
-- [x] Relecture indépendante : fusionnable (2026-12-19)
-- [x] Commit, PR (2026-12-19)
-- [x] PR #4 fusionnée par Gabriel (2026-12-19, f9f32cd)
-- [x] PR d'épinglage : tous les `uses` épinglés par SHA + `renovate.json` (github-actions seul, comme
-  fatcontext) ; validateur Renovate et prek verts ; relecture indépendante : fusionnable ; PR ouverte
-  (2026-12-19)
-- [x] PR #5 fusionnée par Gabriel (2026-12-19, 3aff269) ; app Renovate ajoutée par Gabriel, PR d'onboarding #6 ouverte par Renovate avant la fusion (à fermer si Renovate ne le fait pas)
-- [x] Dependency Dashboard Renovate apparu (#8) ; case « Create all awaiting schedule PRs » cochée (2026-12-19)
-- [ ] Mises à jour d'actions avant la release (Gabriel, 2026-12-19) : Renovate #9 (checkout v6.1.0),
-  #10 (setup-uv v8.3.2), #11 (checkout v7.0.1), #12 (setup-uv v10.4.2). Majeures lues : sans effet ici ;
-  CI verte, SHA conformes. Recommandé : fusionner #11 et #12, #9/#10 se ferment seules. Gabriel fusionne.
-- [ ] PR #7 `release/0.9.3` (version + uv.lock) ouverte ; relecture indépendante : fusionnable (bc27726) ; à fusionner après les mises à jour d'actions
-- [ ] Release 0.9.3 pour tester les attestations (Gabriel a changé d'avis, 2026-12-19), après la PR
-  d'épinglage : bump `pyproject.toml`, tag signé, release GitHub ; puis vérifier la provenance sur PyPI
-Une 0.9.3 sera faite pour tester (Gabriel, 2026-12-19) ; le go de release reste à redemander au moment de taguer.
+Fait le 2026-12-19 : publication par `pypa/gh-action-pypi-publish` dans l'environment `pypi`
+protégé par tag `v*` (#4), actions épinglées par SHA + Renovate (#5, dashboard #8), actions mises à
+jour (#11 checkout v7.0.1, #12 setup-uv v10.4.2), 0.9.3 publiée (#7, tag signé) avec attestations
+vérifiées sur PyPI (environment `pypi`, workflow `ci.yml`) ; release
+https://github.com/Crocmagnon/data_grand_lyon_ha/releases/tag/v0.9.3.
 Pas de liens de changelog dans #199073 (Gabriel : c'est le suivi, pas une montée de version).
 
 **En cours** : rien.
