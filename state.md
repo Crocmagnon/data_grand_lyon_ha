@@ -29,15 +29,16 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
   entity_id en dur laissé (toléré par AGENTS.md) (2026-12-19)
 - [x] Re-relecture de 55a80f84bce : fusionnable (2026-12-19)
 - [x] Description PR 2 rédigée : `~/.cache/claude-tmp/claude-1000/s/960421898695/scratchpad/pr2-body.md` (2026-12-19)
-- [ ] PR Core 2 ouverte, après fusion de la PR 1 (ou en brouillon « Depends on ») : calendrier sur `type_raw`, journalisation une fois par
+- [x] PR Core 2 ouverte en brouillon avant la fusion de la PR 1 : https://github.com/home-assistant/core/pull/199073 (2026-12-19)
+- [ ] PR 2 en « ready » après fusion de #199072 : calendrier sur `type_raw`, journalisation une fois par
   `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
 
 Conversation précédente : `claude --resume 083be2f6-1f0b-46c9-bc0b-b1f2fc76e608` (lancée depuis
 `~/Projects/github.com/home-assistant/core`).
 
-**Next step** : à la fusion de #199072, mettre la branche PR 2 à jour sur upstream/dev, retirer de
-`pr2-body.md` la phrase « This PR contains its commit… », la montrer à Gabriel et ouvrir sur son
-feu vert (en brouillon s'il relit d'abord).
+**Next step** : à la fusion de #199072, mettre la branche de #199073 à jour par un merge de
+`upstream/dev` (pas de rebase : PR ouverte), retirer de sa description la phrase « This PR contains
+its commit… » (`gh pr edit`), et la proposer à Gabriel pour passage en « ready ».
 
 **Decisions**
 - Release GitHub v0.9.2 créée par Gabriel (2026-12-19) ; la description de la PR 1 la lie.
