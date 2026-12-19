@@ -1,7 +1,7 @@
 # Type d'alerte TCL inconnu qui fait planter l'intégration
 
 Source : `/home/gaugendre/pCloudSync/Home Assistant/diagnostic-coupures-data-grand-lyon.md`.
-Branche `fix/unknown-alert-type`, PR GitHub (lien ci-dessous).
+Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_lyon_ha/pull/3.
 
 - [x] Reproducteur : « Perturbation majeure inopinée » → `ValueError` (2026-12-19)
 - [x] Correctif : membre `MAJOR_UNEXPECTED_DISRUPTION`, membre `UNKNOWN` pour une valeur
