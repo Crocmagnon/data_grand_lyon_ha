@@ -62,8 +62,9 @@ Branche `ci/pypi-attestations` (non commitée) : job `publish` séparé, environ
   (2026-12-19)
 - [x] PR #5 fusionnée par Gabriel (2026-12-19, 3aff269) ; app Renovate ajoutée par Gabriel, PR d'onboarding #6 ouverte par Renovate avant la fusion (à fermer si Renovate ne le fait pas)
 - [x] Dependency Dashboard Renovate apparu (#8) ; case « Create all awaiting schedule PRs » cochée (2026-12-19)
-- [ ] Mises à jour d'actions avant la release (Gabriel, 2026-12-19) : checkout v6.1.0 et v7, setup-uv v8.3.2 et v10 ;
-  lire les notes des majeures, faire relire, Gabriel fusionne
+- [ ] Mises à jour d'actions avant la release (Gabriel, 2026-12-19) : Renovate #9 (checkout v6.1.0),
+  #10 (setup-uv v8.3.2), #11 (checkout v7.0.1), #12 (setup-uv v10.4.2). Majeures lues : sans effet ici ;
+  CI verte, SHA conformes. Recommandé : fusionner #11 et #12, #9/#10 se ferment seules. Gabriel fusionne.
 - [ ] PR #7 `release/0.9.3` (version + uv.lock) ouverte ; relecture indépendante : fusionnable (bc27726) ; à fusionner après les mises à jour d'actions
 - [ ] Release 0.9.3 pour tester les attestations (Gabriel a changé d'avis, 2026-12-19), après la PR
   d'épinglage : bump `pyproject.toml`, tag signé, release GitHub ; puis vérifier la provenance sur PyPI
