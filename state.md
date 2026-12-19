@@ -17,12 +17,15 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [x] Branche Core `bump-data-grand-lyon-ha-0.9.2` (sur upstream/dev 642d3799b43) : manifest,
   `requirements_all.txt`, fixtures `TclAlert`, snapshot diagnostics ; commit c7c388231af, local,
   104 tests verts, hooks prek passés (venv Core recréée par `script/setup`) (2026-12-19)
-- [ ] Relecture indépendante de c7c388231af
+- [x] Relecture indépendante de c7c388231af : fusionnable (2026-12-19)
+- [x] Description PR 1 rédigée : `~/.cache/claude-tmp/claude-1000/s/960421898695/scratchpad/pr1-body.md`
+  (scratchpad : la régénérer depuis le gabarit si perdue) (2026-12-19)
 - [ ] PR Core 1 (montée de version) : push sur le fork + `gh pr create`, sur le feu vert de Gabriel
 - [ ] PR Core 2, après fusion de la PR 1 : calendrier sur `type_raw`, journalisation une fois par
   `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
 
-**Next step** : résultat de la relecture, puis présenter le brouillon de la PR 1 à Gabriel.
+**Next step** : feu vert de Gabriel sur le brouillon de la PR 1 (push fork + `gh pr create`) ;
+résultat de l'implémenteur de la PR 2.
 
 **Decisions**
 - Pas de journal dans la bibliothèque (Gabriel, 2026-12-19) : HA signale les valeurs inconnues
@@ -32,13 +35,18 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - Découpage Core (Gabriel, 2026-12-19) : PR 1 = montée de version seule (règle Core) ; PR 2 =
   type_raw + journalisation + filet.
 
-**En cours** : relecteur indépendant (Opus) sur c7c388231af ; à sa fin, corriger ce qu'il trouve,
-puis présenter le brouillon de PR (skill `bump-dependency`, gabarit PR complet). Si perdu :
-relancer avec le skill `relecture`.
+**En cours** : implémenteur Sonnet de la PR 2 dans le worktree
+`~/Projects/github.com/home-assistant/core-dgl-unknown-alert-type` (branche
+`data-grand-lyon-unknown-alert-type`, sur c7c388231af ; tests d'abord, un commit, pas de push).
+À sa fin : relecture indépendante Opus (skill `relecture`), puis description de la PR 2. Si perdu :
+relancer avec le même brief (calendrier `type_raw`, avertissement une fois par valeur inconnue,
+`ValueError`/`KeyError` → `UpdateFailed` `update_failed_alerts`).
 
 **Pour l'utilisateur, non lu** :
-- Question « PR stackées ? » : réponse dans la conversation du 2026-12-19 (recommandation :
-  ouvrir la PR 2 après fusion de la PR 1, ou en brouillon qui en dépend).
+- Brouillon de la PR 1 présenté le 2026-12-19, en attente de son feu vert (push + ouverture).
+  Cases « I understand the code » et « generated code reviewed » laissées à cocher par lui.
+- Pas de release GitHub v0.9.2 (seulement le tag) : la PR 1 lie la PR #3 de la bibliothèque.
+- Venv du clone Core recréée par `script/setup` (elle était en Python 3.14.5).
 
 ## Later
 - Analyse alerte par alerte (date `debut`/`fin` vide → alerte sautée avec avertissement).
