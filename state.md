@@ -69,10 +69,7 @@ Pas de liens de changelog dans #199073 (Gabriel : c'est le suivi, pas une monté
 
 **En cours** : rien.
 
-**Pour l'utilisateur, non lu (attestations)** : réponse donnée sur le réglage de l'environment (Settings →
-Environments, règle tag `v*`, ou `gh api`). Ancienne note : question ouverte du relecteur : protéger l'environment
-GitHub `pypi` par une règle de déploiement « tags `v*` » (défense en profondeur ; le `if` du job
-empêche déjà de publier hors tag). Recommandation : oui, réglage GitHub à faire par Gabriel.
+Environment GitHub `pypi` protégé par une règle tag `v*` (fait par Gabriel, 2026-12-19).
 
 **Pour l'utilisateur, non lu** :
 - Venv du clone Core recréée par `script/setup` (elle était en Python 3.14.5).
