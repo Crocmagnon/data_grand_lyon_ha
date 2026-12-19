@@ -25,7 +25,10 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [ ] Gabriel relit la PR 1, coche ses deux cases et la passe en « ready »
 - [x] PR Core 2 implémentée : commit b0d5543555e (worktree `core-dgl-unknown-alert-type`), 109 tests,
   prek vert, tests d'abord vus échouer (2026-12-19)
-- [ ] Relecture indépendante de b0d5543555e
+- [x] Relecture indépendante de b0d5543555e : fusionnable ; correctif ensembles séparés 55a80f84bce,
+  entity_id en dur laissé (toléré par AGENTS.md) (2026-12-19)
+- [ ] Re-relecture de 55a80f84bce (même relecteur)
+- [x] Description PR 2 rédigée : `~/.cache/claude-tmp/claude-1000/s/960421898695/scratchpad/pr2-body.md` (2026-12-19)
 - [ ] PR Core 2 ouverte, après fusion de la PR 1 (ou en brouillon « Depends on ») : calendrier sur `type_raw`, journalisation une fois par
   `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
 
@@ -40,11 +43,9 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - Découpage Core (Gabriel, 2026-12-19) : PR 1 = montée de version seule (règle Core) ; PR 2 =
   type_raw + journalisation + filet.
 
-**En cours** : relecteur indépendant Opus sur b0d5543555e (worktree
-`~/Projects/github.com/home-assistant/core-dgl-unknown-alert-type`). À sa fin : corriger dans le
-périmètre (commit séparé), puis rédiger la description de la PR 2. Si perdu : relancer avec le skill
-`relecture`. Choix de l'implémenteur à surveiller : un seul ensemble pour type et sévérité, clé =
-valeur brute.
+**En cours** : re-relecture de 55a80f84bce par le relecteur de la PR 2 (worktree
+`~/Projects/github.com/home-assistant/core-dgl-unknown-alert-type`). Si perdu : relancer une
+relecture sur `b0d5543555e..55a80f84bce` avec le skill `relecture`.
 
 **Pour l'utilisateur, non lu** :
 - PR 1 en brouillon (#199072) : à relire ; cases « I understand the code » et « generated code
