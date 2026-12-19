@@ -60,7 +60,7 @@ Branche `ci/pypi-attestations` (non commitée) : job `publish` séparé, environ
 - [x] PR d'épinglage : tous les `uses` épinglés par SHA + `renovate.json` (github-actions seul, comme
   fatcontext) ; validateur Renovate et prek verts ; relecture indépendante : fusionnable ; PR ouverte
   (2026-12-19)
-- [ ] Fusion par Gabriel ; vérifier ensuite qu'un Dependency Dashboard Renovate apparaît (sinon l'app
+- [ ] Fusion par Gabriel (app Renovate ajoutée au dépôt par Gabriel, 2026-12-19) ; vérifier ensuite qu'un Dependency Dashboard Renovate apparaît (sinon l'app
   n'a pas accès au dépôt)
 - [ ] Release 0.9.3 pour tester les attestations (Gabriel a changé d'avis, 2026-12-19), après la PR
   d'épinglage : bump `pyproject.toml`, tag signé, release GitHub ; puis vérifier la provenance sur PyPI
