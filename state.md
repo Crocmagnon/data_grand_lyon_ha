@@ -56,13 +56,21 @@ Branche `ci/pypi-attestations` (non commitée) : job `publish` séparé, environ
 `id-token: write` limité à ce job ; CLAUDE.md mis à jour ; prek vert.
 - [x] Relecture indépendante : fusionnable (2026-12-19)
 - [x] Commit, PR (2026-12-19)
-- [ ] Fusion par Gabriel ; vérifier les attestations à la prochaine release
-Pas de 0.9.3 pour ça (Gabriel, 2026-12-19) : effet à la prochaine release.
+- [x] PR #4 fusionnée par Gabriel (2026-12-19, f9f32cd)
+- [x] PR d'épinglage : tous les `uses` épinglés par SHA + `renovate.json` (github-actions seul, comme
+  fatcontext) ; validateur Renovate et prek verts ; relecture indépendante : fusionnable ; PR ouverte
+  (2026-12-19)
+- [ ] Fusion par Gabriel ; vérifier ensuite qu'un Dependency Dashboard Renovate apparaît (sinon l'app
+  n'a pas accès au dépôt)
+- [ ] Release 0.9.3 pour tester les attestations (Gabriel a changé d'avis, 2026-12-19), après la PR
+  d'épinglage : bump `pyproject.toml`, tag signé, release GitHub ; puis vérifier la provenance sur PyPI
+Une 0.9.3 sera faite pour tester (Gabriel, 2026-12-19) ; le go de release reste à redemander au moment de taguer.
 Pas de liens de changelog dans #199073 (Gabriel : c'est le suivi, pas une montée de version).
 
 **En cours** : rien.
 
-**Pour l'utilisateur, non lu (attestations)** : question ouverte du relecteur : protéger l'environment
+**Pour l'utilisateur, non lu (attestations)** : réponse donnée sur le réglage de l'environment (Settings →
+Environments, règle tag `v*`, ou `gh api`). Ancienne note : question ouverte du relecteur : protéger l'environment
 GitHub `pypi` par une règle de déploiement « tags `v*` » (défense en profondeur ; le `if` du job
 empêche déjà de publier hors tag). Recommandation : oui, réglage GitHub à faire par Gabriel.
 
