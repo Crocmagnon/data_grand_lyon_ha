@@ -22,7 +22,10 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [x] Description PR 1 rédigée : `~/.cache/claude-tmp/claude-1000/s/960421898695/scratchpad/pr1-body.md`
   (scratchpad : la régénérer depuis le gabarit si perdue) (2026-12-19)
 - [ ] PR Core 1 (montée de version) : push sur le fork + `gh pr create`, sur le feu vert de Gabriel
-- [ ] PR Core 2, après fusion de la PR 1 : calendrier sur `type_raw`, journalisation une fois par
+- [x] PR Core 2 implémentée : commit b0d5543555e (worktree `core-dgl-unknown-alert-type`), 109 tests,
+  prek vert, tests d'abord vus échouer (2026-12-19)
+- [ ] Relecture indépendante de b0d5543555e
+- [ ] PR Core 2 ouverte, après fusion de la PR 1 (ou en brouillon « Depends on ») : calendrier sur `type_raw`, journalisation une fois par
   `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
 
 **Next step** : feu vert de Gabriel sur le brouillon de la PR 1 (push fork + `gh pr create`) ;
@@ -36,12 +39,11 @@ résultat de l'implémenteur de la PR 2.
 - Découpage Core (Gabriel, 2026-12-19) : PR 1 = montée de version seule (règle Core) ; PR 2 =
   type_raw + journalisation + filet.
 
-**En cours** : implémenteur Sonnet de la PR 2 dans le worktree
-`~/Projects/github.com/home-assistant/core-dgl-unknown-alert-type` (branche
-`data-grand-lyon-unknown-alert-type`, sur c7c388231af ; tests d'abord, un commit, pas de push).
-À sa fin : relecture indépendante Opus (skill `relecture`), puis description de la PR 2. Si perdu :
-relancer avec le même brief (calendrier `type_raw`, avertissement une fois par valeur inconnue,
-`ValueError`/`KeyError` → `UpdateFailed` `update_failed_alerts`).
+**En cours** : relecteur indépendant Opus sur b0d5543555e (worktree
+`~/Projects/github.com/home-assistant/core-dgl-unknown-alert-type`). À sa fin : corriger dans le
+périmètre (commit séparé), puis rédiger la description de la PR 2. Si perdu : relancer avec le skill
+`relecture`. Choix de l'implémenteur à surveiller : un seul ensemble pour type et sévérité, clé =
+valeur brute.
 
 **Pour l'utilisateur, non lu** :
 - Brouillon de la PR 1 présenté le 2026-12-19, en attente de son feu vert (push + ouverture).
