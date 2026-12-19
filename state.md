@@ -14,29 +14,31 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 - [x] Commit, PR sur GitHub (2026-12-19)
 - [x] PR #3 mergée par Gabriel (2026-12-19, 412185b)
 - [x] Release 0.9.2 sur le go de Gabriel : tag `v0.9.2` signé, publiée sur PyPI (2026-12-19)
-- [ ] PR Home Assistant Core : montée de version, calendrier sur `type_raw`, fixtures avec les
-  champs `_raw`, filet `ValueError` → `UpdateFailed`
+- [x] Branche Core `bump-data-grand-lyon-ha-0.9.2` (sur upstream/dev 642d3799b43) : manifest,
+  `requirements_all.txt`, fixtures `TclAlert`, snapshot diagnostics ; commit c7c388231af, local,
+  104 tests verts, hooks prek passés (venv Core recréée par `script/setup`) (2026-12-19)
+- [ ] Relecture indépendante de c7c388231af
+- [ ] PR Core 1 (montée de version) : push sur le fork + `gh pr create`, sur le feu vert de Gabriel
+- [ ] PR Core 2, après fusion de la PR 1 : calendrier sur `type_raw`, journalisation une fois par
+  `type_raw` inconnu, filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes
 
-**Next step** : PR Home Assistant Core (voir ci-dessous), dans
-`~/Projects/github.com/home-assistant/core`.
+**Next step** : résultat de la relecture, puis présenter le brouillon de la PR 1 à Gabriel.
 
 **Decisions**
 - Pas de journal dans la bibliothèque (Gabriel, 2026-12-19) : HA signale les valeurs inconnues
-  (`type == UNKNOWN`, `type_raw`), une fois par valeur, dans la PR Core.
-- Champs `type_raw` / `type_severite_raw` obligatoires (Gabriel, 2026-12-19) : seules les
-  fixtures de test HA construisent `TclAlert`, adaptées dans la PR Core.
+  (`type == UNKNOWN`, `type_raw`), une fois par valeur, dans la PR Core 2.
+- Champs `type_raw` / `type_severite_raw` obligatoires (Gabriel, 2026-12-19).
 - Périmètre minimal : pas de saut alerte par alerte, pas d'enums ouvertes pour passages/Vélo'v.
+- Découpage Core (Gabriel, 2026-12-19) : PR 1 = montée de version seule (règle Core) ; PR 2 =
+  type_raw + journalisation + filet.
 
-**En cours** : rien.
+**En cours** : relecteur indépendant (Opus) sur c7c388231af ; à sa fin, corriger ce qu'il trouve,
+puis présenter le brouillon de PR (skill `bump-dependency`, gabarit PR complet). Si perdu :
+relancer avec le skill `relecture`.
 
-**PR HA, ce qu'elle doit couvrir** (relecteur) : `manifest.json` épinglé sur 0.9.0 → 0.9.2 +
-`script.gen_requirements_all` ; `conftest.py` l. 179-225, trois `TclAlert` à compléter ;
-snapshot `test_diagnostics.ambr` (`asdict(alert)`) à régénérer ; `calendar.py:42` → `type_raw` ;
-journalisation une fois par `type_raw` inconnu ;
-filet `ValueError`/`KeyError` → `UpdateFailed` dans le coordinateur des alertes (même PR ou à
-part : à décider avec Gabriel).
-
-**Pour l'utilisateur, non lu** : rien.
+**Pour l'utilisateur, non lu** :
+- Question « PR stackées ? » : réponse dans la conversation du 2026-12-19 (recommandation :
+  ouvrir la PR 2 après fusion de la PR 1, ou en brouillon qui en dépend).
 
 ## Later
 - Analyse alerte par alerte (date `debut`/`fin` vide → alerte sautée avec avertissement).
