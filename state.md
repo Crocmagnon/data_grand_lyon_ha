@@ -41,8 +41,11 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
   réécrite (phrase d'empilement et case « wait for #199072 » retirées) ; 109 tests, prek vert (2026-12-19)
 - [x] Relecture indépendante de 03076c35789 et de la description : fusionnable ; remarques corrigées :
   exemple de test inventé (279f4a5e327, poussé), intro de la description reformulée (2026-12-19)
-- [ ] Re-relecture de 279f4a5e327 et CI verte sur cette tête
-- [ ] Gabriel passe #199073 en « ready »
+- [x] Re-relecture de 279f4a5e327 : fusionnable après le nit du bot Core Reviewer (2026-12-19)
+- [x] Nit du bot (fil 4987681402) : test sur `ligne_cli` au lieu de `ligne_com`, prouvé par mutation ;
+  commit 84e8180bc9d poussé (2026-12-19)
+- [ ] Re-relecture de 84e8180bc9d ; fil du bot à résoudre par Gabriel
+- [x] #199073 passée en « ready » (constaté le 2026-12-19)
 
 Conversation précédente : `claude --resume 083be2f6-1f0b-46c9-bc0b-b1f2fc76e608` (lancée depuis
 `~/Projects/github.com/home-assistant/core`).
@@ -67,13 +70,16 @@ vérifiées sur PyPI (environment `pypi`, workflow `ci.yml`) ; release
 https://github.com/Crocmagnon/data_grand_lyon_ha/releases/tag/v0.9.3.
 Pas de liens de changelog dans #199073 (Gabriel : c'est le suivi, pas une montée de version).
 
-**En cours** : même relecteur Opus sur 279f4a5e327 + description + CI (il attend la CI ~15 min). À sa
-fin : rendre compte, proposer le passage en « ready ». Si perdu : relancer avec le skill
-`relecture`.
+**En cours** : relecteur Opus sur 84e8180bc9d + CI. À sa fin : rendre compte à Gabriel. Si perdu :
+relancer avec le skill `relecture`.
 
 Environment GitHub `pypi` protégé par une règle tag `v*` (fait par Gabriel, 2026-12-19).
 
 **Pour l'utilisateur, non lu** :
+- Question en attente : masquer les deux commentaires « Check requirements » périmés de #199073
+  comme « Outdated » ? (Ils décrivent la montée de version qui n'est plus dans la PR.)
+- Fil du bot sur `test_init.py:139` : corrigé par 84e8180bc9d ; réponse proposée dans la conversation,
+  à envoyer et résoudre par Gabriel.
 - Venv du clone Core recréée par `script/setup` (elle était en Python 3.14.5).
 
 ## Later
