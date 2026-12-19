@@ -4,6 +4,7 @@ from unittest.mock import AsyncMock, MagicMock
 import aiohttp
 import pytest
 
+import data_grand_lyon_ha.client as client_module
 from data_grand_lyon_ha import (
     DataGrandLyonClient,
     TclAlert,
@@ -432,6 +433,7 @@ async def test_get_tcl_alerts_returns_all():
     assert len(alerts) == 2
     assert alerts[0] == TclAlert(
         type=TclAlertType.INFORMATION,
+        type_raw="Information",
         cause="événement",
         debut=datetime(2026, 6, 21, 4, 30, 0),
         fin=datetime(2026, 6, 22, 1, 30, 0),
@@ -443,6 +445,7 @@ async def test_get_tcl_alerts_returns_all():
         last_update_fme=datetime(2026, 6, 19, 9, 15, 5),
         n=1,
         type_severite=TclAlertSeverityType.OTHER_EFFECT,
+        type_severite_raw="OTHER_EFFECT",
         niveau_severite=30,
         type_objet="line",
         liste_objet="A",
@@ -450,6 +453,56 @@ async def test_get_tcl_alerts_returns_all():
     assert alerts[1].ligne_cli == "27"
     assert alerts[1].type == TclAlertType.DISRUPTION
     assert alerts[1].type_severite == TclAlertSeverityType.SIGNIFICANT_DELAYS
+
+
+def _alert_values(type_: str, type_severite: str) -> dict:
+    return {
+        **SAMPLE_TCL_ALERTS_RESPONSE["values"][1],
+        "type": type_,
+        "typeseverite": type_severite,
+    }
+
+
+@pytest.mark.asyncio
+async def test_get_tcl_alerts_major_unexpected_disruption():
+    client = _make_client_with_response(
+        {
+            "values": [
+                _alert_values("Perturbation majeure inopinée", "SIGNIFICANT_DELAYS")
+            ]
+        }
+    )
+    alerts = await client.get_tcl_alerts()
+
+    assert alerts[0].type == TclAlertType.MAJOR_UNEXPECTED_DISRUPTION
+    assert alerts[0].type_raw == "Perturbation majeure inopinée"
+
+
+@pytest.mark.asyncio
+async def test_get_tcl_alerts_unknown_enum_values(caplog, monkeypatch):
+    monkeypatch.setattr(client_module, "_warned_unknown_values", set())
+    client = _make_client_with_response(
+        {
+            "values": [
+                _alert_values("Type inédit", "NO_SERVICE"),
+                *SAMPLE_TCL_ALERTS_RESPONSE["values"],
+            ]
+        }
+    )
+    alerts = await client.get_tcl_alerts()
+
+    assert len(alerts) == 3
+    assert alerts[0].type == TclAlertType.UNKNOWN
+    assert alerts[0].type_raw == "Type inédit"
+    assert alerts[0].type_severite == TclAlertSeverityType.UNKNOWN
+    assert alerts[0].type_severite_raw == "NO_SERVICE"
+    assert alerts[1].type == TclAlertType.INFORMATION
+    assert "Type inédit" in caplog.text
+    assert "NO_SERVICE" in caplog.text
+
+    caplog.clear()
+    await client.get_tcl_alerts()
+    assert caplog.text == ""
 
 
 @pytest.mark.asyncio

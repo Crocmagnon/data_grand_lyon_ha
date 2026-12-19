@@ -2,7 +2,9 @@
 
 import csv
 import io
+import logging
 from datetime import datetime
+from enum import StrEnum
 
 import aiohttp
 
@@ -21,7 +23,26 @@ from .models import (
     VelovStationStatus,
 )
 
+_LOGGER = logging.getLogger(__name__)
+
 _PASSAGE_DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+_warned_unknown_values: set[tuple[str, str]] = set()
+
+
+def _parse_enum_or_unknown[E: StrEnum](enum_cls: type[E], value: str) -> E:
+    """Return the enum member for ``value``, or the enum's ``UNKNOWN`` member.
+
+    Logs a warning the first time each unknown value is seen.
+    """
+    try:
+        return enum_cls(value)
+    except ValueError:
+        key = (enum_cls.__name__, value)
+        if key not in _warned_unknown_values:
+            _warned_unknown_values.add(key)
+            _LOGGER.warning("Unknown %s value %r", enum_cls.__name__, value)
+        return enum_cls("unknown")
 
 
 def _parse_tcl_desserte(desserte: str) -> list[str]:
@@ -114,7 +135,8 @@ class DataGrandLyonClient:
 
         return [
             TclAlert(
-                type=TclAlertType(v["type"]),
+                type=_parse_enum_or_unknown(TclAlertType, v["type"]),
+                type_raw=v["type"],
                 cause=v["cause"],
                 debut=datetime.strptime(v["debut"], _PASSAGE_DATETIME_FORMAT),
                 fin=datetime.strptime(v["fin"], _PASSAGE_DATETIME_FORMAT),
@@ -127,7 +149,10 @@ class DataGrandLyonClient:
                     v["last_update_fme"], _PASSAGE_DATETIME_FORMAT
                 ),
                 n=v["n"],
-                type_severite=TclAlertSeverityType(v["typeseverite"]),
+                type_severite=_parse_enum_or_unknown(
+                    TclAlertSeverityType, v["typeseverite"]
+                ),
+                type_severite_raw=v["typeseverite"],
                 niveau_severite=v["niveauseverite"],
                 type_objet=v["typeobjet"],
                 liste_objet=v["listeobjet"],

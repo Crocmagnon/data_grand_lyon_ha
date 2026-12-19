@@ -298,6 +298,7 @@ def _alert(
 ) -> TclAlert:
     return TclAlert(
         type=type,
+        type_raw=type.value,
         cause="travaux",
         debut=debut,
         fin=fin,
@@ -309,6 +310,7 @@ def _alert(
         last_update_fme=NOW,
         n=0,
         type_severite=type_severite,
+        type_severite_raw=type_severite.value,
         niveau_severite=niveau_severite,
         type_objet="line",
         liste_objet=ligne_cli,

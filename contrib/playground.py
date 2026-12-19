@@ -87,7 +87,7 @@ async def main() -> None:
         alerts = sort_tcl_alerts_by_relevance(alerts, datetime.now())
         for a in alerts:
             print(
-                f"  [{a.type}] {a.titre} | {a.mode} "
+                f"  [{a.type_raw}] {a.titre} | {a.mode} "
                 f"({a.debut:%d/%m %H:%M} → {a.fin:%d/%m %H:%M})"
             )
 
