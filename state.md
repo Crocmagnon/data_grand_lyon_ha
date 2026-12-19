@@ -39,7 +39,9 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
   besoin ») : cherry-pick des deux commits → bed275188b2, 03076c35789, push --force-with-lease ;
   ancienne tête sauvée dans la branche locale `backup/dgl-unknown-alert-type-746dc9f` ; description
   réécrite (phrase d'empilement et case « wait for #199072 » retirées) ; 109 tests, prek vert (2026-12-19)
-- [ ] Relecture indépendante de 03076c35789 et de la description
+- [x] Relecture indépendante de 03076c35789 et de la description : fusionnable ; remarques corrigées :
+  exemple de test inventé (279f4a5e327, poussé), intro de la description reformulée (2026-12-19)
+- [ ] Re-relecture de 279f4a5e327 et CI verte sur cette tête
 - [ ] Gabriel passe #199073 en « ready »
 
 Conversation précédente : `claude --resume 083be2f6-1f0b-46c9-bc0b-b1f2fc76e608` (lancée depuis
@@ -65,8 +67,8 @@ vérifiées sur PyPI (environment `pypi`, workflow `ci.yml`) ; release
 https://github.com/Crocmagnon/data_grand_lyon_ha/releases/tag/v0.9.3.
 Pas de liens de changelog dans #199073 (Gabriel : c'est le suivi, pas une montée de version).
 
-**En cours** : relecteur Opus sur #199073 (03076c35789 + description). À sa fin : corriger dans le
-périmètre (commit séparé, plus de réécriture), rendre compte. Si perdu : relancer avec le skill
+**En cours** : même relecteur Opus sur 279f4a5e327 + description + CI (il attend la CI ~15 min). À sa
+fin : rendre compte, proposer le passage en « ready ». Si perdu : relancer avec le skill
 `relecture`.
 
 Environment GitHub `pypi` protégé par une règle tag `v*` (fait par Gabriel, 2026-12-19).
@@ -75,6 +77,8 @@ Environment GitHub `pypi` protégé par une règle tag `v*` (fait par Gabriel, 2
 - Venv du clone Core recréée par `script/setup` (elle était en Python 3.14.5).
 
 ## Later
+- Champ `null` dans une alerte (ex. `debut: None`) → `TypeError` non intercepté par #199073
+  (« Unexpected error fetching ») : à traiter côté bibliothèque ou coordinateur si ça arrive.
 - Analyse alerte par alerte (date `debut`/`fin` vide → alerte sautée avec avertissement).
 - `_parse_enum_or_unknown` suppose un membre `UNKNOWN` : à garder en tête si on l'étend.
 - Même traitement pour `TclPassageType`, `VelovStationStatus`, `VelovAvailabilityLevel`.
