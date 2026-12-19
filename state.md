@@ -32,6 +32,7 @@ Branche `fix/unknown-alert-type`, PR https://github.com/Crocmagnon/data_grand_ly
 résultat de l'implémenteur de la PR 2.
 
 **Decisions**
+- Release GitHub v0.9.2 créée par Gabriel (2026-12-19) ; la description de la PR 1 la lie.
 - Pas de journal dans la bibliothèque (Gabriel, 2026-12-19) : HA signale les valeurs inconnues
   (`type == UNKNOWN`, `type_raw`), une fois par valeur, dans la PR Core 2.
 - Champs `type_raw` / `type_severite_raw` obligatoires (Gabriel, 2026-12-19).
